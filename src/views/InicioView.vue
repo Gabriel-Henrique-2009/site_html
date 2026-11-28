@@ -10,8 +10,9 @@ import celularesModelosImage from '../../imagem/3_celulares_modelos.png';
       <div class="inicio-texto">
         <h1>Bem-vindo ao Cell Phone</h1>
         <p>
-          Sua fonte principal para comparar os lançamentos mais atuais do
-          mercado. Explore as especificações e descubra qual o melhor
+          Sua fonte principal para comparar os<br class="quebra-desktop" />
+          lançamentos mais atuais do mercado. Explore as<br class="quebra-desktop" />
+          especificações e descubra qual o melhor<br class="quebra-desktop" />
           smartphone para você.
         </p>
       </div>
@@ -31,7 +32,7 @@ import celularesModelosImage from '../../imagem/3_celulares_modelos.png';
     <section class="inicio-secao">
       <RouterLink
         to="/marcas"
-        class="inicio-imagem-link"
+        class="inicio-imagem-link media"
         aria-label="Ir para a página de marcas"
       >
         <img
@@ -42,8 +43,9 @@ import celularesModelosImage from '../../imagem/3_celulares_modelos.png';
       </RouterLink>
       <div class="inicio-texto">
         <p>
-          Fique por dentro das novas tendências e acompanhe os novos
-          lançamentos das marcas mais famosas. Você também, pode compará-los
+          Fique por dentro das novas tendências e<br class="quebra-desktop" />
+          acompanhe os novos lançamentos das marcas<br class="quebra-desktop" />
+          mais famosas. Você também, pode compará-los<br class="quebra-desktop" />
           com outros aparelhos na página de comparação
         </p>
       </div>
@@ -52,7 +54,8 @@ import celularesModelosImage from '../../imagem/3_celulares_modelos.png';
     <section class="inicio-secao">
       <div class="inicio-texto">
         <p>
-          Veja quais especificações se adequam melhor ao seu dia-a-dia. Não se
+          Veja quais especificações se adequam<br class="quebra-desktop" />
+          melhor ao seu dia-a-dia. Não se<br class="quebra-desktop" />
           esqueça de comentar a sua opinião!
         </p>
       </div>

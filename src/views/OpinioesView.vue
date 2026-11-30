@@ -77,31 +77,6 @@ const avaliacoesFiltradas = computed(() => {
   return avaliacoes.filter((avaliacao) => avaliacao.modelo === filtroAtivo.value);
 });
 
-const media = computed(() => {
-  const soma = avaliacoes.reduce((total, avaliacao) => total + avaliacao.nota, 0);
-  return (soma / avaliacoes.length).toFixed(1).replace('.', ',');
-});
-
-const aprovacao = computed(() =>
-  ['S25 Ultra', 'iPhone 17 Pro Max'].map((modelo) => {
-    const doModelo = avaliacoes.filter((avaliacao) => avaliacao.modelo === modelo);
-    const positivas = doModelo.filter((avaliacao) => avaliacao.nota >= 4).length;
-    return {
-      modelo,
-      positivas,
-      total: doModelo.length,
-      percentual: Math.round((positivas / doModelo.length) * 100),
-      classe: modelo === 'S25 Ultra' ? 'serie-0' : 'serie-1',
-    };
-  })
-);
-
-function iniciais(nome) {
-  const partes = nome.split(' ');
-  const primeira = partes[0]?.[0] ?? '';
-  const ultima = partes[partes.length - 1]?.[0] ?? '';
-  return (primeira + ultima).toUpperCase();
-}
 </script>
 
 <template>
@@ -109,20 +84,8 @@ function iniciais(nome) {
     <div class="opinioes">
       <div class="opinioes-topo">
         <div>
-          <span class="comparativo-rotulo">Quem já usou</span>
-          <h1>O que dizem os usuários</h1>
-          <p>
-            Opiniões de quem acompanha os lançamentos com a gente e conta o que achou na
-            prática.
-          </p>
-        </div>
-
-        <div class="opinioes-resumo">
-          <strong>{{ media }}</strong>
-          <div class="opiniao-estrelas" aria-hidden="true">
-            <span v-for="n in 5" :key="n" class="opiniao-estrela ativa">★</span>
-          </div>
-          <span>{{ avaliacoes.length }} avaliações</span>
+          <h1>Opiniões</h1>
+          <p>Comentários sobre os celulares.</p>
         </div>
       </div>
 
@@ -146,7 +109,6 @@ function iniciais(nome) {
           class="opiniao-card"
         >
           <div class="opiniao-cabecalho">
-            <span class="opiniao-avatar">{{ iniciais(avaliacao.nome) }}</span>
             <div>
               <strong>{{ avaliacao.nome }}</strong>
               <small>{{ avaliacao.modelo }} · {{ avaliacao.data }}</small>
@@ -173,30 +135,6 @@ function iniciais(nome) {
         Ainda não há avaliações para este modelo.
       </p>
 
-      <section class="opinioes-aprovacao">
-        <div class="comparativo-secao-cabecalho">
-          <div>
-            <span class="comparativo-rotulo">Índice de aprovação</span>
-            <h2>Aprovação por modelo</h2>
-          </div>
-          <small>{{ avaliacoes.length }} avaliações no total</small>
-        </div>
-
-        <div class="comparativo-bench">
-          <div v-for="item in aprovacao" :key="item.modelo" class="comparativo-bench-linha">
-            <div class="comparativo-bench-topo">
-              <span>{{ item.modelo }}</span>
-              <strong>{{ item.percentual }}%</strong>
-            </div>
-            <div class="comparativo-barra">
-              <span :class="item.classe" :style="{ width: item.percentual + '%' }"></span>
-            </div>
-            <small>
-              {{ item.positivas }} de {{ item.total }} avaliações com 4 estrelas ou mais
-            </small>
-          </div>
-        </div>
-      </section>
     </div>
   </main>
 </template>

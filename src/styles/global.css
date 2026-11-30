@@ -1757,28 +1757,6 @@ body.modo-escuro .marca-logo img {
     max-width: 56rem;
 }
 
-.opinioes-resumo {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 0.2rem;
-    padding: 1.4rem 1.8rem;
-    border: 1px solid var(--comparativo-linha);
-    border-radius: 1.4rem;
-    background-color: var(--comparativo-painel);
-}
-
-.opinioes-resumo strong {
-    font-size: 3.6rem;
-    line-height: 1;
-    color: var(--comparativo-azul);
-}
-
-.opinioes-resumo > span {
-    font-size: 1.15rem;
-    color: var(--comparativo-fraco);
-}
-
 .opiniao-estrelas {
     display: inline-flex;
     gap: 0.2rem;
@@ -1802,23 +1780,15 @@ body.modo-escuro .marca-logo img {
 
 .opinioes-grade {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1.6rem;
+    grid-template-columns: 1fr;
 }
 
 .opiniao-card {
     display: flex;
     flex-direction: column;
     gap: 1rem;
-    padding: 2rem;
-    border: 1px solid var(--comparativo-linha);
-    border-radius: 1.6rem;
-    background-color: var(--comparativo-painel);
-    transition: border-color 0.2s ease-in;
-}
-
-.opiniao-card:hover {
-    border-color: var(--comparativo-azul);
+    padding: 1.8rem 0;
+    border-bottom: 1px solid var(--comparativo-linha);
 }
 
 .opiniao-card p {
@@ -1847,19 +1817,6 @@ body.modo-escuro .marca-logo img {
 .opiniao-cabecalho small {
     font-size: 1.05rem;
     color: var(--comparativo-fraco);
-}
-
-.opiniao-avatar {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 4.2rem;
-    height: 4.2rem;
-    border-radius: 50%;
-    background-color: rgba(74, 132, 196, 0.16);
-    color: var(--comparativo-azul);
-    font-size: 1.3rem;
-    font-weight: 700;
 }
 
 .opinioes-vazio {
@@ -1911,23 +1868,6 @@ body.modo-escuro .marca-logo img {
     }
 }
 
-
-.opinioes-aprovacao {
-    padding: 2.2rem;
-    border: 1px solid var(--comparativo-linha);
-    border-radius: 1.8rem;
-    background-color: var(--comparativo-painel);
-}
-
-.opinioes-aprovacao h2 {
-    font-size: 1.9rem;
-    color: var(--texto-principal);
-}
-
-.opinioes-aprovacao .comparativo-secao-cabecalho > small {
-    font-size: 1.1rem;
-    color: var(--comparativo-fraco);
-}
 
 /* =========================================================
    RESPONSIVO

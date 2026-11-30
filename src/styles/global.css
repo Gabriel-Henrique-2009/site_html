@@ -929,7 +929,7 @@ a.comparativo-botao {
    ========================================================= */
 .comparativo-grade-analise {
     display: grid;
-    grid-template-columns: 1.05fr 1fr;
+    grid-template-columns: 1fr;
     gap: 2.4rem;
     align-items: stretch;
 }

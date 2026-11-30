@@ -83,41 +83,6 @@ const pesos = ref(
   }, {})
 );
 
-const radarRotulos = ['Desempenho', 'Câmera', 'Tela', 'Bateria', 'Custo', 'Portabilidade'];
-const radarChaves = ['desempenho', 'camera', 'tela', 'bateria', 'custo', 'portabilidade'];
-const radarCentro = 120;
-const radarRaio = 82;
-
-function radarPonto(indice, valor) {
-  const angulo = (Math.PI * 2 * indice) / radarChaves.length - Math.PI / 2;
-  const distancia = (valor / 100) * radarRaio;
-  return [
-    radarCentro + Math.cos(angulo) * distancia,
-    radarCentro + Math.sin(angulo) * distancia,
-  ];
-}
-
-function radarPoligono(phone) {
-  return radarChaves
-    .map((chave, indice) => radarPonto(indice, phone.notas[chave]).join(','))
-    .join(' ');
-}
-
-const radarGrade = [25, 50, 75, 100].map((nivel) =>
-  radarChaves.map((_, indice) => radarPonto(indice, nivel).join(',')).join(' ')
-);
-
-const radarEixos = radarChaves.map((chave, indice) => {
-  const [x, y] = radarPonto(indice, 112);
-  return {
-    chave,
-    x,
-    y,
-    rotulo: radarRotulos[indice],
-    ancora: x < 105 ? 'end' : x > 135 ? 'start' : 'middle',
-  };
-});
-
 const pontos = computed(() =>
   phones.value.map((phone) => {
     const somaPesos = criterios.reduce(
@@ -141,12 +106,6 @@ const diferencaEspessura = computed(() => {
     .toFixed(2)
     .replace('.', ',');
 });
-
-const maiorBenchmark = computed(() =>
-  Math.max(...phones.value.map((phone) => phone.antutu))
-);
-
-const maiorRecarga = computed(() => Math.max(...phones.value.map((phone) => phone.recarga)));
 
 const linhasComparativas = computed(() => [
   { rotulo: 'Chipset', valores: phones.value.map((phone) => phone.chip) },
@@ -484,55 +443,6 @@ const creditos = computed(() => {
             />
           </label>
         </section>
-
-        <section class="comparativo-secao comparativo-radar-painel">
-          <div class="comparativo-secao-cabecalho">
-            <div>
-              <span class="comparativo-rotulo">Visão geral</span>
-              <h2>Equilíbrio por categoria</h2>
-            </div>
-          </div>
-
-          <svg
-            class="comparativo-radar"
-            viewBox="0 0 240 240"
-            role="img"
-            aria-label="Gráfico de equilíbrio por categoria"
-          >
-            <polygon
-              v-for="(grade, indice) in radarGrade"
-              :key="'grade-' + indice"
-              :points="grade"
-              class="radar-grade"
-            />
-            <line
-              v-for="eixo in radarEixos"
-              :key="'eixo-' + eixo.chave"
-              x1="120"
-              y1="120"
-              :x2="eixo.x"
-              :y2="eixo.y"
-              class="radar-eixo"
-            />
-            <polygon :points="radarPoligono(phones[0])" class="radar-serie-0" />
-            <polygon :points="radarPoligono(phones[1])" class="radar-serie-1" />
-            <text
-              v-for="eixo in radarEixos"
-              :key="'rotulo-' + eixo.chave"
-              :x="eixo.x"
-              :y="eixo.y"
-              :text-anchor="eixo.ancora"
-              class="radar-rotulo"
-            >
-              {{ eixo.rotulo }}
-            </text>
-          </svg>
-
-          <div class="comparativo-legenda">
-            <span><i class="serie-0"></i>{{ phones[0].apelido }}</span>
-            <span><i class="serie-1"></i>{{ phones[1].apelido }}</span>
-          </div>
-        </section>
       </div>
 
       <section class="comparativo-vencedor">
@@ -557,52 +467,6 @@ const creditos = computed(() => {
           <span>de 100</span>
         </div>
       </section>
-
-      <div class="comparativo-grade-final">
-        <section class="comparativo-secao">
-          <span class="comparativo-rotulo">Medições detalhadas</span>
-          <h2>Benchmarks e autonomia</h2>
-
-          <div class="comparativo-bench">
-            <div v-for="(phone, indice) in phones" :key="phone.id" class="comparativo-bench-linha">
-              <div class="comparativo-bench-topo">
-                <span>{{ phone.apelido }}</span>
-                <strong>{{ formatarNumero(phone.antutu) }} pts</strong>
-              </div>
-              <div class="comparativo-barra">
-                <span
-                  :class="'serie-' + indice"
-                  :style="{ width: (phone.antutu / maiorBenchmark) * 100 + '%' }"
-                ></span>
-              </div>
-              <small>AnTuTu v10</small>
-            </div>
-          </div>
-        </section>
-
-        <section class="comparativo-secao">
-          <span class="comparativo-rotulo">Recarga</span>
-          <h2>Estimativa na tomada</h2>
-
-          <div class="comparativo-bench">
-            <div v-for="(phone, indice) in phones" :key="phone.id" class="comparativo-bench-linha">
-              <div class="comparativo-bench-topo">
-                <span>{{ phone.apelido }}</span>
-                <strong>{{ phone.recarga }} min</strong>
-              </div>
-              <div class="comparativo-barra">
-                <span
-                  :class="'serie-' + indice"
-                  :style="{ width: (phone.recarga / maiorRecarga) * 100 + '%' }"
-                ></span>
-              </div>
-              <small>
-                {{ phone.recargaMeia }} min para 50% · {{ phone.recarga }} min para 100%
-              </small>
-            </div>
-          </div>
-        </section>
-      </div>
     </div>
 
     <OfertasModal :phone="ofertaSelecionada" :ofertas="ofertas" @fechar="fecharOfertas" />

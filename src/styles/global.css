@@ -237,6 +237,7 @@ main#coluna {
     align-items: center;
     justify-content: flex-start;
     gap: 2rem;
+    padding-top: 10.2rem;
 }
 
 .main_comparacao > :last-child {
@@ -404,82 +405,175 @@ footer {
 /* =========================================================
    LOGIN
    ========================================================= */
-.div-login {
+.pagina-login {
+    align-items: center;
+    padding-bottom: 6rem;
+}
+
+.login-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(34rem, 0.9fr);
+    align-items: center;
+    gap: clamp(3rem, 6vw, 7rem);
+    width: min(118rem, 100%);
+    padding: 5rem clamp(2rem, 6vw, 6rem);
+}
+
+.login-figura {
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: clamp(4rem, 10vw, 16rem);
+}
+
+.login-figura img {
+    width: min(30rem, 100%);
+    height: auto;
+    object-fit: contain;
+}
+
+.login-painel {
+    justify-self: end;
     width: 100%;
-    min-height: calc(100vh - 7.7rem);
-    padding: 6rem clamp(2rem, 6vw, 8rem);
+    max-width: 42rem;
+    padding: clamp(2.4rem, 4vw, 3.6rem);
+    border: 1px solid var(--comparativo-linha);
+    border-radius: 2rem;
+    background-color: var(--cor-fundo-tema);
+    box-shadow: 0 2rem 5rem rgba(0, 0, 0, 0.08);
 }
 
-.div-login::before {
-    content: "";
-    flex-shrink: 0;
-    width: min(30rem, 36vw);
-    aspect-ratio: 430 / 580;
-    background-image: url("../../imagem/image-removebg-preview.png");
-    background-repeat: no-repeat;
-    background-position: center;
-    background-size: contain;
+body.modo-escuro .login-painel {
+    box-shadow: 0 2rem 5rem rgba(0, 0, 0, 0.3);
 }
 
-.login {
+.login-painel h1 {
+    font-size: clamp(2.8rem, 3vw, 3.6rem);
+    line-height: 1.1;
+}
+
+.login-subtitulo,
+.login-conta p {
+    margin-top: 0.8rem;
+    color: var(--comparativo-fraco);
+    font-size: 1.5rem;
+    line-height: 1.5;
+}
+
+.login-form {
     display: flex;
     flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    width: min(35rem, 100%);
-    padding: 3rem;
-    border-radius: 1.2rem;
-    background-color: var(--cor-fundo-tema);
-    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+    gap: 1.8rem;
+    margin-top: 2.6rem;
 }
 
-.login label {
-    display: block;
-    margin-bottom: 0.8rem;
-    color: var(--texto-principal);
+.login-campo {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+}
+
+.login-campo label {
     font-size: 1.4rem;
     font-weight: 600;
 }
 
-.login input[type="email"],
-.login input[type="password"] {
+.login-campo input {
     width: 100%;
-    margin-bottom: 2rem;
-    padding: 12px;
-    border: 1px solid #ddd;
-    border-radius: 6px;
-    transition: border-color 0.3s ease-in 0.1s;
+    padding: 1.3rem 1.4rem;
+    border: 1px solid var(--comparativo-linha);
+    border-radius: 1rem;
+    background-color: var(--background-pagina);
+    color: var(--texto-principal);
+    font: inherit;
+    font-size: 1.6rem;
+    transition: border-color 0.2s ease-in;
 }
 
-.login input[type="email"]:focus,
-.login input[type="password"]:focus {
-    border-color: #2a2f42;
-    outline: none;
-    box-shadow: 0 0 5px rgba(0, 123, 255, 0.2);
+.login-campo input::placeholder {
+    color: var(--comparativo-fraco);
+    opacity: 0.7;
 }
 
-.login input[type="submit"] {
+.login-campo input:focus {
+    border-color: var(--comparativo-azul);
+    outline: 0.2rem solid var(--comparativo-azul);
+    outline-offset: 0.2rem;
+}
+
+.login-erro {
+    color: #c0392b;
+    font-size: 1.3rem;
+    line-height: 1.4;
+}
+
+body.modo-escuro .login-erro {
+    color: #ff9b8f;
+}
+
+.login-botao {
     width: 100%;
-    padding: 12px;
-    border: none;
-    border-radius: 6px;
-    background-color: #2a2f42;
-    color: #f0f0f0;
-    font-weight: bold;
+    padding: 1.3rem 1.8rem;
+    border: 1px solid var(--comparativo-escuro);
+    border-radius: 9rem;
+    background-color: var(--comparativo-escuro);
+    color: var(--comparativo-escuro-texto);
+    font: inherit;
+    font-size: 1.5rem;
+    font-weight: 700;
     cursor: pointer;
-    transition: all 0.3s ease-in 0s;
+    transition: opacity 0.2s ease-in, transform 0.2s ease-in;
 }
 
-.login input[type="submit"]:hover {
-    background-color: #222836;
+.login-botao:hover {
+    opacity: 0.9;
 }
 
-.login input[type="submit"]:active {
-    transform: scale(0.98);
+.login-botao:active {
+    transform: scale(0.99);
+}
+
+.login-botao:focus-visible {
+    outline: 0.2rem solid var(--comparativo-azul);
+    outline-offset: 0.3rem;
+}
+
+.login-botao.secundario {
+    margin-top: 2.4rem;
+    border-color: var(--comparativo-linha);
+    background-color: transparent;
+    color: var(--texto-principal);
+}
+
+.login-botao.secundario:hover {
+    border-color: var(--comparativo-azul);
+    color: var(--comparativo-azul);
+    opacity: 1;
+}
+
+.login-voltar {
+    margin-top: 2rem;
+    text-align: center;
+    font-size: 1.3rem;
+}
+
+.login-voltar a {
+    color: var(--comparativo-fraco);
+}
+
+.login-voltar a:hover {
+    color: var(--texto-principal);
+    text-decoration: underline;
+}
+
+.login-conta {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.login-conta p {
+    word-break: break-word;
 }
 
 #iphone-diferentinho {
@@ -1942,15 +2036,16 @@ body.modo-escuro .marca-logo img {
         align-items: flex-start;
     }
 
-    .div-login {
-        flex-direction: column;
-        min-height: auto;
+    .login-layout {
+        grid-template-columns: 1fr;
+        max-width: 60rem;
         gap: 3rem;
         padding: 4rem 2rem;
     }
 
-    .div-login::before {
-        width: min(24rem, 60vw);
+    .login-painel {
+        order: -1;
+        justify-self: center;
     }
 
     .inicio-secao,
@@ -2023,6 +2118,27 @@ body.modo-escuro .marca-logo img {
 
     main {
         padding-top: 6rem;
+    }
+
+    .main_comparacao {
+        padding-top: 7.5rem;
+    }
+
+    .login-layout {
+        padding: 3.4rem 1.4rem;
+    }
+
+    .login-painel {
+        padding: 2.4rem;
+        border-radius: 1.6rem;
+    }
+
+    .login-figura img {
+        width: min(26rem, 100%);
+    }
+
+    .login-painel h1 {
+        font-size: 2.8rem;
     }
 
     .comparativo {
@@ -2158,5 +2274,13 @@ body.modo-escuro .marca-logo img {
     .comparativo-tabela th,
     .comparativo-tabela td {
         padding: 0.8rem;
+    }
+
+    .login-layout {
+        padding: 2.6rem 1.2rem;
+    }
+
+    .login-figura {
+        display: none;
     }
 }

@@ -3,27 +3,17 @@ import { computed, ref } from 'vue';
 import PhoneCard from '../components/PhoneCard.vue';
 import PhoneModel from '../components/PhoneModel.vue';
 import OfertasModal from '../components/OfertasModal.vue';
-import { celulares } from '../data/celulares.js';
 import { modelos3d } from '../data/modelos3d.js';
+import { useComparacaoStore } from '../stores/comparacao.js';
+import { useProdutosStore } from '../stores/produtos.js';
 
-const selecionados = ref(['s25-ultra', 'iphone-17-pro-max']);
+const comparacao = useComparacaoStore();
+const produtos = useProdutosStore();
 
-const phones = computed(() =>
-  selecionados.value.map((id) => celulares.find((celular) => celular.id === id))
-);
+const phones = computed(() => comparacao.celulares);
 
 function trocarModelo(indice, id) {
-  if (!id || id === selecionados.value[indice]) {
-    return;
-  }
-
-  const outro = 1 - indice;
-
-  if (selecionados.value[outro] === id) {
-    selecionados.value[outro] = selecionados.value[indice];
-  }
-
-  selecionados.value[indice] = id;
+  comparacao.trocar(indice, id);
 }
 
 const comparacoesRapidas = [
@@ -43,14 +33,14 @@ const comparacoesRapidas = [
 
 const comparacaoAtiva = computed(() =>
   comparacoesRapidas.findIndex(
-    (comparacao) =>
-      comparacao.ids[0] === selecionados.value[0] &&
-      comparacao.ids[1] === selecionados.value[1]
+    (dupla) =>
+      dupla.ids[0] === comparacao.selecionados[0] &&
+      dupla.ids[1] === comparacao.selecionados[1]
   )
 );
 
-function aplicarComparacao(comparacao) {
-  selecionados.value = [...comparacao.ids];
+function aplicarComparacao(dupla) {
+  comparacao.definir(dupla.ids);
 }
 
 const abas3d = ['Celular', 'Câmera', 'Conexão', 'Tamanho', 'Tela', 'Lado a Lado'];
@@ -194,7 +184,7 @@ const creditos = computed(() => {
           v-for="(phone, indice) in phones"
           :key="indice"
           :modelo-id="phone.id"
-          :modelos="celulares"
+          :modelos="produtos.celulares"
           :name="phone.name"
           :visual="phone.visual"
           :modelo="phone.modelo3d"
@@ -413,7 +403,7 @@ const creditos = computed(() => {
         </section>
       </div>
 
-      <section class="comparativo-vencedor">
+      <section v-if="vencedor" class="comparativo-vencedor">
         <div class="comparativo-vencedor-texto">
     
           <h2>{{ vencedor.name }}</h2>

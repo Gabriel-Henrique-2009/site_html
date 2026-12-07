@@ -72,4 +72,8 @@ import celularesModelosImage from '../../imagem/3_celulares_modelos.png';
       </RouterLink>
     </section>
   </main>
+
+  <footer>
+    <p>Feito por Eduardo e Gabriel(a XD)</p>
+  </footer>
 </template>

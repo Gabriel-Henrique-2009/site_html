@@ -760,10 +760,15 @@ a.comparativo-botao {
 .comparativo-secao-cabecalho {
     display: flex;
     align-items: flex-start;
-    justify-content: space-between;
+    justify-content: center;
     gap: 1.5rem;
     flex-wrap: wrap;
+    
 }
+.comparativo-secao-cabecalho{
+    text-align: center;
+}
+
 
 .comparativo-ajuda {
     margin: 1rem 0 1.8rem;
@@ -1062,19 +1067,16 @@ a.comparativo-botao {
 .comparativo-vencedor {
     display: flex;
     align-items: center;
-    justify-content: space-between;
+    justify-content: center;
     gap: 2.5rem;
     flex-wrap: wrap;
     padding: 2.4rem;
     border: 1px solid rgba(74, 132, 196, 0.35);
     border-radius: 1.8rem;
     background: linear-gradient(120deg, rgba(74, 132, 196, 0.14), rgba(74, 132, 196, 0.03));
+    text-align: center;
 }
 
-.comparativo-vencedor-texto {
-    flex: 1 1 28rem;
-    min-width: 0;
-}
 
 .comparativo-vencedor-texto h2 {
     font-size: 2.4rem;

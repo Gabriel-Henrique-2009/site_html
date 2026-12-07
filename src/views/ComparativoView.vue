@@ -176,36 +176,17 @@ const creditos = computed(() => {
     <div class="comparativo">
       <div class="comparativo-topo">
         <div>
-          <span class="comparativo-rotulo">Lado a lado</span>
+          
           <h1>Comparar modelos</h1>
         </div>
 
         <div class="comparativo-acoes">
-          <button class="comparativo-botao" type="button" @click="trocarModelos">
-            ⇄ Trocar modelos
-          </button>
-          <button class="comparativo-botao" type="button" @click="resetarPesos">
-            Limpar tudo
-          </button>
-          <button class="comparativo-botao escuro" type="button" @click="irParaComparacao">
-            Comparar
-          </button>
+
+
+         
         </div>
       </div>
 
-      <div class="comparativo-rapidas">
-        <span>Comparações rápidas</span>
-        <button
-          v-for="(comparacao, indice) in comparacoesRapidas"
-          :key="comparacao.rotulo"
-          class="comparativo-chip"
-          :class="{ ativo: comparacaoAtiva === indice }"
-          type="button"
-          @click="aplicarComparacao(comparacao)"
-        >
-          {{ comparacao.rotulo }}
-        </button>
-      </div>
 
       <section id="comparativo-cards" class="comparativo-cards">
         <PhoneCard
@@ -229,27 +210,15 @@ const creditos = computed(() => {
       <section id="comparacao-3d" class="comparativo-secao comparativo-3d">
         <div class="comparativo-secao-cabecalho">
           <div>
-            <span class="comparativo-rotulo">Dimensões e espessura</span>
+            
             <h2>Dimensões e espessura em 3D</h2>
           </div>
-
-          <label v-if="aba3d === 'Celular'" class="comparativo-alternar">
-            Comparar em 3D
-            <input v-model="comparar3d" type="checkbox" />
-          </label>
         </div>
 
         <div class="comparativo-abas">
-          <button
-            v-for="aba in abas3d"
-            :key="aba"
-            class="comparativo-aba"
-            :class="{ ativa: aba3d === aba }"
-            type="button"
-            @click="aba3d = aba"
-          >
-            {{ aba }}
-          </button>
+          
+          
+      
         </div>
 
         <div v-if="aba3d === 'Celular'" class="comparativo-palco">
@@ -399,35 +368,16 @@ const creditos = computed(() => {
           </small>
         </div>
 
-        <div v-if="creditos.length" class="comparativo-creditos">
-          <span>Modelos 3D:</span>
-          <a
-            v-for="credito in creditos"
-            :key="credito.link || credito.autor"
-            :href="credito.link"
-            target="_blank"
-            rel="noopener"
-          >
-            {{ credito.autor }} · {{ credito.licenca }}
-          </a>
-        </div>
       </section>
 
       <div class="comparativo-grade-analise">
         <section class="comparativo-secao comparativo-pesos">
           <div class="comparativo-secao-cabecalho">
-            <div>
-              <span class="comparativo-rotulo">Do seu jeito</span>
-              <h2>Ajuste seus pesos</h2>
-            </div>
-            <button class="comparativo-link" type="button" @click="resetarPesos">
-              Restaurar
-            </button>
+
+            
           </div>
 
-          <p class="comparativo-ajuda">
-            Arraste os controles para dar mais importância ao que importa para você.
-          </p>
+
 
           <label v-for="criterio in criterios" :key="criterio.chave" class="comparativo-peso">
             <span>{{ criterio.rotulo }}</span>
@@ -447,20 +397,12 @@ const creditos = computed(() => {
 
       <section class="comparativo-vencedor">
         <div class="comparativo-vencedor-texto">
-          <span class="comparativo-rotulo">Melhor combinação para seus pesos</span>
+    
           <h2>{{ vencedor.name }}</h2>
-          <p>
-            Com os pesos que você escolheu, o {{ vencedor.apelido }} leva a melhor no
-            equilíbrio geral entre os dois modelos.
-          </p>
+  
         </div>
 
-        <div class="comparativo-pontuacoes">
-          <div v-for="phone in pontos" :key="phone.id" class="comparativo-pontuacao">
-            <span>{{ phone.apelido }}</span>
-            <strong>{{ phone.pontos }}<small> pts</small></strong>
-          </div>
-        </div>
+       
 
         <div class="comparativo-pontuacao-geral">
           <strong>{{ vencedor.pontos }}</strong>

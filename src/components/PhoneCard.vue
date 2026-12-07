@@ -71,10 +71,10 @@ const emit = defineEmits(['ver-detalhes', 'atualizar-modelo']);
       <div class="comparativo-card-precos">
        
         <strong v-if="preco">{{ preco }}</strong>
-        <s v-if="precoAntigo">{{ precoAntigo }}</s>
+       
       </div>
 
-      <p>{{ description }}</p>
+      
 
       <small v-if="especificacoes">{{ especificacoes }}</small>
 

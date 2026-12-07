@@ -869,7 +869,7 @@ a.comparativo-botao {
 .comparativo-rodape-3d {
     display: flex;
     align-items: center;
-    justify-content: space-between;
+    justify-content: center;
     gap: 1.5rem;
     flex-wrap: wrap;
     margin-top: 1.6rem;
@@ -934,17 +934,68 @@ a.comparativo-botao {
    ========================================================= */
 .comparativo-grade-analise {
     display: grid;
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 2.4rem;
     align-items: stretch;
 }
 
-.comparativo-pesos {
+.card-pesos {
+    --peso-acento: var(--comparativo-azul);
     display: flex;
     flex-direction: column;
+    padding: 2.2rem;
+    border: 1px solid var(--comparativo-linha);
+    border-radius: 1.8rem;
+    background-color: var(--comparativo-painel);
 }
 
-.comparativo-peso {
+.card-pesos-1 {
+    --peso-acento: var(--comparativo-azul);
+}
+
+.card-pesos-2 {
+    --peso-acento: var(--comparativo-escuro);
+}
+
+.card-pesos-topo {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    margin-bottom: 1.2rem;
+}
+
+.card-pesos-topo h2 {
+    font-size: 1.9rem;
+    color: #03236d;
+}
+
+.card-pesos-topo p {
+    margin-top: 0.4rem;
+    font-size: 1.25rem;
+    color: var(--comparativo-fraco);
+}
+
+.card-pesos-nota {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    flex-shrink: 0;
+}
+
+.card-pesos-nota strong {
+    font-size: 2.8rem;
+    line-height: 1;
+    color: var(--peso-acento);
+}
+
+.card-pesos-nota span {
+    margin-top: 0.3rem;
+    font-size: 1.1rem;
+    color: var(--comparativo-fraco);
+}
+
+.card-pesos-criterio {
     display: grid;
     grid-template-columns: 1fr auto;
     align-items: center;
@@ -955,16 +1006,16 @@ a.comparativo-botao {
     color: var(--texto-principal);
 }
 
-.comparativo-peso:last-child {
+.card-pesos-criterio:last-child {
     border-bottom: 0;
 }
 
-.comparativo-peso strong {
+.card-pesos-criterio strong {
     font-size: 1.15rem;
     color: var(--comparativo-fraco);
 }
 
-.comparativo-peso input[type="range"] {
+.card-pesos-controle {
     grid-column: 1 / -1;
     width: 100%;
     height: 0.6rem;
@@ -972,7 +1023,7 @@ a.comparativo-botao {
     border-radius: 9rem;
     background: linear-gradient(
         to right,
-        var(--comparativo-azul) var(--preenchimento, 50%),
+        var(--peso-acento) var(--preenchimento, 50%),
         var(--comparativo-linha) var(--preenchimento, 50%)
     );
     appearance: none;
@@ -980,10 +1031,10 @@ a.comparativo-botao {
     cursor: pointer;
 }
 
-.comparativo-peso input[type="range"]::-webkit-slider-thumb {
+.card-pesos-controle::-webkit-slider-thumb {
     width: 1.6rem;
     height: 1.6rem;
-    border: 2px solid var(--comparativo-azul);
+    border: 2px solid var(--peso-acento);
     border-radius: 50%;
     background-color: var(--cor-fundo-tema);
     box-shadow: 0 0.2rem 0.4rem rgba(0, 0, 0, 0.2);
@@ -992,10 +1043,10 @@ a.comparativo-botao {
     cursor: pointer;
 }
 
-.comparativo-peso input[type="range"]::-moz-range-thumb {
+.card-pesos-controle::-moz-range-thumb {
     width: 1.3rem;
     height: 1.3rem;
-    border: 2px solid var(--comparativo-azul);
+    border: 2px solid var(--peso-acento);
     border-radius: 50%;
     background-color: var(--cor-fundo-tema);
     box-shadow: 0 0.2rem 0.4rem rgba(0, 0, 0, 0.2);

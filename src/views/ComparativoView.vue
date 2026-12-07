@@ -76,24 +76,27 @@ const criterios = [
   { chave: 'custo', rotulo: 'Custo-benefício', valor: 6 },
 ];
 
-const pesos = ref(
-  criterios.reduce((lista, criterio) => {
+function criarPesos() {
+  return criterios.reduce((lista, criterio) => {
     lista[criterio.chave] = criterio.valor;
     return lista;
-  }, {})
-);
+  }, {});
+}
+
+const pesosPorDispositivo = ref([criarPesos(), criarPesos()]);
 
 const pontos = computed(() =>
-  phones.value.map((phone) => {
+  phones.value.map((phone, indice) => {
+    const pesos = pesosPorDispositivo.value[indice];
     const somaPesos = criterios.reduce(
-      (total, criterio) => total + pesos.value[criterio.chave],
+      (total, criterio) => total + pesos[criterio.chave],
       0
     );
     const soma = criterios.reduce(
-      (total, criterio) => total + phone.notas[criterio.chave] * pesos.value[criterio.chave],
+      (total, criterio) => total + phone.notas[criterio.chave] * pesos[criterio.chave],
       0
     );
-    return { ...phone, pontos: Math.round(soma / somaPesos) };
+    return { ...phone, pontos: somaPesos ? Math.round(soma / somaPesos) : 0 };
   })
 );
 
@@ -137,9 +140,7 @@ function formatarMedida(valor) {
 }
 
 function resetarPesos() {
-  criterios.forEach((criterio) => {
-    pesos.value[criterio.chave] = criterio.valor;
-  });
+  pesosPorDispositivo.value = [criarPesos(), criarPesos()];
 }
 
 function irParaComparacao() {
@@ -363,33 +364,50 @@ const creditos = computed(() => {
               {{ phone.apelido }}
             </span>
           </div>
-          <small>
-            Diferença de espessura: {{ diferencaEspessura }} mm · arraste os modelos para girar
-          </small>
+     
         </div>
 
       </section>
 
       <div class="comparativo-grade-analise">
-        <section class="comparativo-secao comparativo-pesos">
-          <div class="comparativo-secao-cabecalho">
-
-            
+        <section
+          v-for="(phone, indice) in phones"
+          :key="phone.id"
+          :class="[
+            'card-pesos',
+            `card-pesos-${indice + 1}`,
+          ]"
+        >
+          <div class="card-pesos-topo">
+            <div>
+              <h2>{{ phone.name }}</h2>
+              
+            </div>
+            <div class="card-pesos-nota">
+              <strong>{{ pontos[indice].pontos }}</strong>
+              <span>de 100</span>
+            </div>
           </div>
 
-
-
-          <label v-for="criterio in criterios" :key="criterio.chave" class="comparativo-peso">
+          <label
+            v-for="criterio in criterios"
+            :key="criterio.chave"
+            class="card-pesos-criterio"
+          >
             <span>{{ criterio.rotulo }}</span>
-            <strong>{{ pesos[criterio.chave] }}/10</strong>
+            <strong>{{ pesosPorDispositivo[indice][criterio.chave] }}/10</strong>
             <input
-              v-model.number="pesos[criterio.chave]"
+              v-model.number="pesosPorDispositivo[indice][criterio.chave]"
+              class="card-pesos-controle"
               type="range"
               min="0"
               max="10"
               step="1"
-              :style="{ '--preenchimento': pesos[criterio.chave] * 10 + '%' }"
-              :aria-label="criterio.rotulo"
+              :style="{
+                '--preenchimento':
+                  pesosPorDispositivo[indice][criterio.chave] * 10 + '%',
+              }"
+              :aria-label="`${phone.name}: ${criterio.rotulo}`"
             />
           </label>
         </section>

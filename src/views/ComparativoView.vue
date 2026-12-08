@@ -2,7 +2,6 @@
 import { computed, ref } from 'vue';
 import PhoneCard from '../components/PhoneCard.vue';
 import PhoneModel from '../components/PhoneModel.vue';
-import OfertasModal from '../components/OfertasModal.vue';
 import { modelos3d } from '../data/modelos3d.js';
 import { useComparacaoStore } from '../stores/comparacao.js';
 import { useProdutosStore } from '../stores/produtos.js';
@@ -46,17 +45,6 @@ function aplicarComparacao(dupla) {
 const abas3d = ['Celular', 'Câmera', 'Conexão', 'Tamanho', 'Tela', 'Lado a Lado'];
 const aba3d = ref('Celular');
 const comparar3d = ref(true);
-
-const ofertaSelecionada = ref(null);
-const ofertas = [];
-
-function abrirOfertas(phone) {
-  ofertaSelecionada.value = phone;
-}
-
-function fecharOfertas() {
-  ofertaSelecionada.value = null;
-}
 
 const criterios = [
   { chave: 'desempenho', rotulo: 'Desempenho bruto', valor: 8 },
@@ -194,7 +182,6 @@ const creditos = computed(() => {
           :preco-antigo="phone.precoAntigo"
           :especificacoes="phone.especificacoes"
           @atualizar-modelo="(id) => trocarModelo(indice, id)"
-          @ver-detalhes="abrirOfertas(phone)"
         />
       </section>
 
@@ -379,27 +366,25 @@ const creditos = computed(() => {
             </div>
           </div>
 
-          <label
+          <div
             v-for="criterio in criterios"
             :key="criterio.chave"
             class="card-pesos-criterio"
           >
             <span>{{ criterio.rotulo }}</span>
             <strong>{{ pesosPorDispositivo[indice][criterio.chave] }}/10</strong>
-            <input
-              v-model.number="pesosPorDispositivo[indice][criterio.chave]"
-              class="card-pesos-controle"
-              type="range"
-              min="0"
-              max="10"
-              step="1"
-              :style="{
-                '--preenchimento':
-                  pesosPorDispositivo[indice][criterio.chave] * 10 + '%',
-              }"
-              :aria-label="`${phone.name}: ${criterio.rotulo}`"
-            />
-          </label>
+            <div
+              class="card-pesos-barra"
+              role="img"
+              :aria-label="`${phone.name}: ${criterio.rotulo} ${pesosPorDispositivo[indice][criterio.chave]} de 10`"
+            >
+              <span
+                :style="{
+                  width: pesosPorDispositivo[indice][criterio.chave] * 10 + '%',
+                }"
+              ></span>
+            </div>
+          </div>
         </section>
       </div>
 
@@ -418,8 +403,6 @@ const creditos = computed(() => {
         </div>
       </section>
     </div>
-
-    <OfertasModal :phone="ofertaSelecionada" :ofertas="ofertas" @fechar="fecharOfertas" />
   </main>
 
   <footer>

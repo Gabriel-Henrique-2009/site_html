@@ -44,7 +44,7 @@ defineProps({
   },
 });
 
-const emit = defineEmits(['ver-detalhes', 'atualizar-modelo']);
+const emit = defineEmits(['atualizar-modelo']);
 </script>
 
 <template>
@@ -77,10 +77,6 @@ const emit = defineEmits(['ver-detalhes', 'atualizar-modelo']);
       
 
       <small v-if="especificacoes">{{ especificacoes }}</small>
-
-      <button class="comparativo-link" type="button" @click="emit('ver-detalhes')">
-        Ver detalhes →
-      </button>
     </div>
   </section>
 </template>

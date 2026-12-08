@@ -32,9 +32,6 @@ onMounted(() => {
         <li><RouterLink to="/login">Login</RouterLink></li>
       </ul>
       <div class="nav-acoes">
-        <RouterLink to="/opinioes" class="botao-sugestao">
-          Sugestão
-        </RouterLink>
         <span id="config">
           <button type="button" aria-label="Abrir configurações">
             <img :src="settingsIcon" alt="" />

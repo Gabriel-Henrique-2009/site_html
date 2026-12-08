@@ -89,7 +89,7 @@ header .logo {
     align-items: center;
     gap: 1.9rem;
     justify-self: start;
-    font-size: 2rem;
+    font-size: 2.3rem;
     font-weight: 700;
     transition: transform 0.1s ease-in;
 }
@@ -1109,42 +1109,21 @@ a.comparativo-botao {
     color: var(--comparativo-fraco);
 }
 
-.card-pesos-controle {
+.card-pesos-barra {
     grid-column: 1 / -1;
     width: 100%;
     height: 0.6rem;
     margin: 0.7rem 0 0.3rem;
     border-radius: 9rem;
-    background: linear-gradient(
-        to right,
-        var(--peso-acento) var(--preenchimento, 50%),
-        var(--comparativo-linha) var(--preenchimento, 50%)
-    );
-    appearance: none;
-    -webkit-appearance: none;
-    cursor: pointer;
+    background-color: var(--comparativo-linha);
+    overflow: hidden;
 }
 
-.card-pesos-controle::-webkit-slider-thumb {
-    width: 1.6rem;
-    height: 1.6rem;
-    border: 2px solid var(--peso-acento);
-    border-radius: 50%;
-    background-color: var(--cor-fundo-tema);
-    box-shadow: 0 0.2rem 0.4rem rgba(0, 0, 0, 0.2);
-    appearance: none;
-    -webkit-appearance: none;
-    cursor: pointer;
-}
-
-.card-pesos-controle::-moz-range-thumb {
-    width: 1.3rem;
-    height: 1.3rem;
-    border: 2px solid var(--peso-acento);
-    border-radius: 50%;
-    background-color: var(--cor-fundo-tema);
-    box-shadow: 0 0.2rem 0.4rem rgba(0, 0, 0, 0.2);
-    cursor: pointer;
+.card-pesos-barra span {
+    display: block;
+    height: 100%;
+    border-radius: 9rem;
+    background-color: var(--peso-acento);
 }
 
 .comparativo-radar-painel {
@@ -1817,12 +1796,6 @@ a.comparativo-botao {
     border: 1px solid var(--comparativo-linha);
     border-radius: 1.8rem;
     background-color: var(--comparativo-painel);
-    transition: transform 0.3s ease-in, border-color 0.3s ease-in;
-}
-
-.marca-card:hover {
-    transform: translateY(-0.4rem);
-    border-color: var(--comparativo-azul);
 }
 
 .marca-logo {
@@ -1834,15 +1807,38 @@ a.comparativo-botao {
     background-color: var(--cor-fundo-tema);
 }
 
+.marca-logo-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+}
+
 .marca-logo img {
     width: auto;
     max-width: 16rem;
     height: 4.4rem;
     object-fit: contain;
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.marca-logo-link:hover img {
+    transform: scale(1.12);
 }
 
 .marca-logo img.apple {
     height: 5.6rem;
+}
+
+.marca-logo img.nothing {
+    max-width: 20rem;
+    height: 3.8rem;
+}
+
+.marca-logo img.oneplus {
+    max-width: 21rem;
+    height: 4rem;
 }
 
 body.modo-escuro .marca-logo img {
@@ -1972,6 +1968,132 @@ body.modo-escuro .marca-logo img {
     color: var(--comparativo-fraco);
 }
 
+.opinioes-formulario {
+    margin-top: 1.6rem;
+    padding: clamp(2rem, 3vw, 3rem);
+    border: 1px solid var(--comparativo-linha);
+    border-radius: 1.8rem;
+    background-color: var(--cor-fundo-tema);
+}
+
+.opinioes-formulario h2 {
+    font-size: 2.2rem;
+    color: var(--texto-principal);
+}
+
+.opinioes-formulario-texto {
+    margin-top: 0.6rem;
+    font-size: 1.3rem;
+    color: var(--comparativo-fraco);
+}
+
+.opinioes-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.8rem;
+    margin-top: 2rem;
+}
+
+.opinioes-form-linha {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.8rem;
+}
+
+.opinioes-form .login-campo select,
+.opinioes-form .login-campo textarea {
+    width: 100%;
+    padding: 1.3rem 1.4rem;
+    border: 1px solid var(--comparativo-linha);
+    border-radius: 1rem;
+    background-color: var(--background-pagina);
+    color: var(--texto-principal);
+    font: inherit;
+    font-size: 1.6rem;
+    transition: border-color 0.2s ease-in;
+}
+
+.opinioes-form .login-campo select {
+    cursor: pointer;
+}
+
+.opinioes-form .login-campo textarea {
+    min-height: 14rem;
+    resize: vertical;
+}
+
+.opinioes-form .login-campo textarea::placeholder {
+    color: var(--comparativo-fraco);
+    opacity: 0.7;
+}
+
+.opinioes-form .login-campo select:focus,
+.opinioes-form .login-campo textarea:focus {
+    border-color: var(--comparativo-azul);
+    outline: 0.2rem solid var(--comparativo-azul);
+    outline-offset: 0.2rem;
+}
+
+.opinioes-form-rotulo {
+    font-size: 1.4rem;
+    font-weight: 600;
+}
+
+.opinioes-form-estrelas {
+    display: flex;
+    gap: 0.3rem;
+}
+
+.opinioes-form-nota-linha {
+    display: flex;
+    align-items: center;
+    gap: 1.4rem;
+    flex-wrap: wrap;
+}
+
+.opinioes-form-nota-texto {
+    font-size: 1.3rem;
+    color: var(--comparativo-fraco);
+}
+
+.opinioes-form-contador {
+    align-self: flex-end;
+    font-size: 1.15rem;
+    color: var(--comparativo-fraco);
+}
+
+.opinioes-form-estrelas .opiniao-estrela {
+    padding: 0 0.2rem;
+    border: 0;
+    background: none;
+    font-size: 2.6rem;
+    cursor: pointer;
+    transition: color 0.15s ease-in, transform 0.15s ease-in;
+}
+
+.opinioes-form-estrelas .opiniao-estrela.ativa {
+    color: #e0a52e;
+}
+
+.opinioes-form-estrelas .opiniao-estrela:hover {
+    transform: scale(1.12);
+}
+
+.opinioes-form-sucesso {
+    color: #2f7a45;
+    font-size: 1.3rem;
+}
+
+body.modo-escuro .opinioes-form-sucesso {
+    color: #8fe0a8;
+}
+
+.opinioes-form .login-botao {
+    align-self: flex-start;
+    width: auto;
+    padding: 1.2rem 2.6rem;
+}
+
 
 @media (max-width: 1200px) {
     header nav {
@@ -2090,7 +2212,7 @@ body.modo-escuro .marca-logo img {
 
     header .logo {
         gap: 0.8rem;
-        font-size: 1.7rem;
+        font-size: 2rem;
     }
 
     header .logo img {
@@ -2193,6 +2315,10 @@ body.modo-escuro .marca-logo img {
         flex-direction: column;
     }
 
+    .opinioes-form-linha {
+        grid-template-columns: 1fr;
+    }
+
     .marcas-topo h1,
     .opinioes-topo h1 {
         font-size: 2.6rem;
@@ -2228,7 +2354,7 @@ body.modo-escuro .marca-logo img {
     }
 
     header .logo {
-        font-size: 1.5rem;
+        font-size: 1.8rem;
     }
 
     header .nav-links a {

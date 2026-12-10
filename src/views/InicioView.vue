@@ -74,6 +74,6 @@ import celularesModelosImage from '../../imagem/3_celulares_modelos.png';
   </main>
 
   <footer>
-    <p>Feito por Eduardo e Gabriel(a XD)</p>
+    <p>Feito por Eduardo e Gabriel</p>
   </footer>
 </template>
